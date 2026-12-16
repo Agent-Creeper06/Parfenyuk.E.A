@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="UML generator" version="24.0.0" type="device">
+  <diagram id="classes" name="classes">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2540" pageHeight="1840" math="0" shadow="0">
+      <root><mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="Person" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>Person</div><div style=&quot;color:#4B5563;font-style:italic;margin-left:4px;&quot;>«abstract»</div><div style=&quot;margin-left:4px;&quot;>- id: String</div><div style=&quot;margin-left:4px;&quot;>- fullName: String</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ getId(): String</div><div style=&quot;margin-left:4px;&quot;>+ getFullName(): String</div><div style=&quot;margin-left:4px;&quot;>+ {abstract} getRole(): String</div><div style=&quot;margin-left:4px;&quot;>+ toString(): String</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="400" height="244" as="geometry"/>
+        </mxCell>
+        <mxCell id="Trainee" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>Trainee</div><div style=&quot;margin-left:4px;&quot;>- groupCode: String</div><div style=&quot;margin-left:4px;&quot;>- trainingLevel: String</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ getGroupCode(): String</div><div style=&quot;margin-left:4px;&quot;>+ getTrainingLevel(): String</div><div style=&quot;margin-left:4px;&quot;>+ getRole(): String</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="400" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="Instructor" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>Instructor</div><div style=&quot;margin-left:4px;&quot;>- qualification: String</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ getQualification(): String</div><div style=&quot;margin-left:4px;&quot;>+ getRole(): String</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="400" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="Session" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>Session</div><div style=&quot;margin-left:4px;&quot;>- id: String</div><div style=&quot;margin-left:4px;&quot;>- instructor: Instructor</div><div style=&quot;margin-left:4px;&quot;>- trainee: Trainee</div><div style=&quot;margin-left:4px;&quot;>- scenario: Scenario</div><div style=&quot;margin-left:4px;&quot;>- scheduledAt: String</div><div style=&quot;margin-left:4px;&quot;>- status: String</div><div style=&quot;margin-left:4px;&quot;>- equipmentChecks:</div><div style=&quot;margin-left:4px;&quot;>List&lt;EquipmentCheck&gt;</div><div style=&quot;margin-left:4px;&quot;>- attempts: List&lt;Attempt&gt;</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ addEquipmentCheck(check:</div><div style=&quot;margin-left:4px;&quot;>EquipmentCheck): void</div><div style=&quot;margin-left:4px;&quot;>+ addAttempt(attempt: Attempt): void</div><div style=&quot;margin-left:4px;&quot;>+ checkEquipment(): List&lt;String&gt;</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="510" y="60" width="400" height="395" as="geometry"/>
+        </mxCell>
+        <mxCell id="EquipmentCheck" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>EquipmentCheck</div><div style=&quot;margin-left:4px;&quot;>- id: String</div><div style=&quot;margin-left:4px;&quot;>- session: Session</div><div style=&quot;margin-left:4px;&quot;>- equipment: Equipment</div><div style=&quot;margin-left:4px;&quot;>- checkedAt: String</div><div style=&quot;margin-left:4px;&quot;>- result: String</div><div style=&quot;margin-left:4px;&quot;>- comment: String</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ isPassed(): boolean</div><div style=&quot;margin-left:4px;&quot;>+ getEquipment(): Equipment</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="510" y="500" width="400" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="Equipment" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>Equipment</div><div style=&quot;margin-left:4px;&quot;>- id: String</div><div style=&quot;margin-left:4px;&quot;>- name: String</div><div style=&quot;margin-left:4px;&quot;>- equipmentType: String</div><div style=&quot;margin-left:4px;&quot;>- serialNumber: String</div><div style=&quot;margin-left:4px;&quot;>- status: String</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ isServiceable(): boolean</div><div style=&quot;margin-left:4px;&quot;>+ getStatus(): String</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="510" y="840" width="400" height="245" as="geometry"/>
+        </mxCell>
+        <mxCell id="Scenario" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>Scenario</div><div style=&quot;margin-left:4px;&quot;>- id: String</div><div style=&quot;margin-left:4px;&quot;>- title: String</div><div style=&quot;margin-left:4px;&quot;>- machineType: String</div><div style=&quot;margin-left:4px;&quot;>- difficultyLevel: String</div><div style=&quot;margin-left:4px;&quot;>- passingScore: double</div><div style=&quot;margin-left:4px;&quot;>- steps: List&lt;ScenarioStep&gt;</div><div style=&quot;margin-left:4px;&quot;>- criteria: List&lt;ScenarioCriterion&gt;</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ addStep(step: ScenarioStep): void</div><div style=&quot;margin-left:4px;&quot;>+ addCriterion(c: ScenarioCriterion): void</div><div style=&quot;margin-left:4px;&quot;>+ getRequiredActions(): List&lt;String&gt;</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="990" y="60" width="400" height="320" as="geometry"/>
+        </mxCell>
+        <mxCell id="ScenarioStep" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>ScenarioStep</div><div style=&quot;margin-left:4px;&quot;>- scenarioId: String</div><div style=&quot;margin-left:4px;&quot;>- stepNo: int</div><div style=&quot;margin-left:4px;&quot;>- actionCode: String</div><div style=&quot;margin-left:4px;&quot;>- title: String</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ getStepNo(): int</div><div style=&quot;margin-left:4px;&quot;>+ getActionCode(): String</div><div style=&quot;margin-left:4px;&quot;>+ getTitle(): String</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="990" y="440" width="400" height="245" as="geometry"/>
+        </mxCell>
+        <mxCell id="ScenarioCriterion" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>ScenarioCriterion</div><div style=&quot;margin-left:4px;&quot;>- scenario: Scenario</div><div style=&quot;margin-left:4px;&quot;>- criterion: Criterion</div><div style=&quot;margin-left:4px;&quot;>- weight: double</div><div style=&quot;margin-left:4px;&quot;>- thresholdValue: double</div><div style=&quot;margin-left:4px;&quot;>- sortOrder: int</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ getCriterion(): Criterion</div><div style=&quot;margin-left:4px;&quot;>+ getWeight(): double</div><div style=&quot;margin-left:4px;&quot;>+ getThresholdValue(): double</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="990" y="720" width="400" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="Criterion" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>Criterion</div><div style=&quot;margin-left:4px;&quot;>- code: String</div><div style=&quot;margin-left:4px;&quot;>- name: String</div><div style=&quot;margin-left:4px;&quot;>- ruleType: String</div><div style=&quot;margin-left:4px;&quot;>- unit: String</div><div style=&quot;margin-left:4px;&quot;>- penaltyPerUnit: double</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ getCode(): String</div><div style=&quot;margin-left:4px;&quot;>+ getRuleType(): String</div><div style=&quot;margin-left:4px;&quot;>+ getPenaltyPerUnit(): double</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="990" y="1030" width="400" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="Attempt" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>Attempt</div><div style=&quot;margin-left:4px;&quot;>- id: String</div><div style=&quot;margin-left:4px;&quot;>- session: Session</div><div style=&quot;margin-left:4px;&quot;>- attemptNumber: int</div><div style=&quot;margin-left:4px;&quot;>- startedAt: String</div><div style=&quot;margin-left:4px;&quot;>- finishedAt: String</div><div style=&quot;margin-left:4px;&quot;>- status: String</div><div style=&quot;margin-left:4px;&quot;>- interruptionReason: String</div><div style=&quot;margin-left:4px;&quot;>- totalScore: double</div><div style=&quot;margin-left:4px;&quot;>- passed: boolean</div><div style=&quot;margin-left:4px;&quot;>- sequenceViolations: int</div><div style=&quot;margin-left:4px;&quot;>- missedSteps: int</div><div style=&quot;margin-left:4px;&quot;>- durationSec: double</div><div style=&quot;margin-left:4px;&quot;>- actions: List&lt;ActionEvent&gt;</div><div style=&quot;margin-left:4px;&quot;>- criterionResults:</div><div style=&quot;margin-left:4px;&quot;>List&lt;AttemptCriterionResult&gt;</div><div style=&quot;margin-left:4px;&quot;>- recommendations:</div><div style=&quot;margin-left:4px;&quot;>List&lt;Recommendation&gt;</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ registerAction(event: ActionEvent): void</div><div style=&quot;margin-left:4px;&quot;>+ evaluate(scenario: Scenario): void</div><div style=&quot;margin-left:4px;&quot;>+ buildReport(scenario: Scenario, issues:</div><div style=&quot;margin-left:4px;&quot;>List&lt;String&gt;): String</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="60" width="400" height="595" as="geometry"/>
+        </mxCell>
+        <mxCell id="AttemptCriterionResult" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>AttemptCriterionResult</div><div style=&quot;margin-left:4px;&quot;>- criterionCode: String</div><div style=&quot;margin-left:4px;&quot;>- criterionName: String</div><div style=&quot;margin-left:4px;&quot;>- unit: String</div><div style=&quot;margin-left:4px;&quot;>- weight: double</div><div style=&quot;margin-left:4px;&quot;>- thresholdValue: double</div><div style=&quot;margin-left:4px;&quot;>- rawValue: double</div><div style=&quot;margin-left:4px;&quot;>- score: double</div><div style=&quot;margin-left:4px;&quot;>- passed: boolean</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ getCriterionCode(): String</div><div style=&quot;margin-left:4px;&quot;>+ getScore(): double</div><div style=&quot;margin-left:4px;&quot;>+ isPassed(): boolean</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="700" width="400" height="345" as="geometry"/>
+        </mxCell>
+        <mxCell id="ActionEvent" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>ActionEvent</div><div style=&quot;margin-left:4px;&quot;>- eventNo: int</div><div style=&quot;margin-left:4px;&quot;>- actionCode: String</div><div style=&quot;margin-left:4px;&quot;>- eventTimeSec: double</div><div style=&quot;margin-left:4px;&quot;>- collision: boolean</div><div style=&quot;margin-left:4px;&quot;>- zoneViolation: boolean</div><div style=&quot;margin-left:4px;&quot;>- targetErrorM: Double</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ getEventTimeSec(): double</div><div style=&quot;margin-left:4px;&quot;>+ hasTargetError(): boolean</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1980" y="60" width="400" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="Recommendation" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>Recommendation</div><div style=&quot;margin-left:4px;&quot;>- criterionCode: String</div><div style=&quot;margin-left:4px;&quot;>- priority: int</div><div style=&quot;margin-left:4px;&quot;>- text: String</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ getPriority(): int</div><div style=&quot;margin-left:4px;&quot;>+ getText(): String</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1980" y="1050" width="400" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="EvaluationRule" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#5B21B6;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>EvaluationRule</div><div style=&quot;color:#4B5563;font-style:italic;margin-left:4px;&quot;>«interface»</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ evaluate(sc: ScenarioCriterion, events:</div><div style=&quot;margin-left:4px;&quot;>List&lt;ActionEvent&gt;, missedSteps: int,</div><div style=&quot;margin-left:4px;&quot;>violationEventNos: Set&lt;Integer&gt;):</div><div style=&quot;margin-left:4px;&quot;>AttemptCriterionResult</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1980" y="370" width="400" height="204" as="geometry"/>
+        </mxCell>
+        <mxCell id="ThresholdRule" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#5B21B6;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>ThresholdRule</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ evaluate(sc: ScenarioCriterion, events:</div><div style=&quot;margin-left:4px;&quot;>List&lt;ActionEvent&gt;, missedSteps: int,</div><div style=&quot;margin-left:4px;&quot;>violationEventNos: Set&lt;Integer&gt;):</div><div style=&quot;margin-left:4px;&quot;>AttemptCriterionResult</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1980" y="610" width="400" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="RatioRule" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#5B21B6;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>RatioRule</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ evaluate(sc: ScenarioCriterion, events:</div><div style=&quot;margin-left:4px;&quot;>List&lt;ActionEvent&gt;, missedSteps: int,</div><div style=&quot;margin-left:4px;&quot;>violationEventNos: Set&lt;Integer&gt;):</div><div style=&quot;margin-left:4px;&quot;>AttemptCriterionResult</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1980" y="830" width="400" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="TrainingCenter" value="<div style=&quot;font-family:Arial;font-size:18px;line-height:1.2;&quot;><div style=&quot;background:#0F766E;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 4px -6px;text-align:center;&quot;>TrainingCenter</div><div style=&quot;margin-left:4px;&quot;>- instructors: Map&lt;String, Instructor&gt;</div><div style=&quot;margin-left:4px;&quot;>- trainees: Map&lt;String, Trainee&gt;</div><div style=&quot;margin-left:4px;&quot;>- scenarios: Map&lt;String, Scenario&gt;</div><div style=&quot;margin-left:4px;&quot;>- criteria: Map&lt;String, Criterion&gt;</div><div style=&quot;margin-left:4px;&quot;>- equipment: Map&lt;String, Equipment&gt;</div><div style=&quot;margin-left:4px;&quot;>- sessions: Map&lt;String, Session&gt;</div><div style=&quot;margin-left:4px;&quot;>- attempts: Map&lt;String, Attempt&gt;</div><hr style=&quot;margin:3px 0;border:0;border-top:1px solid #94A3B8;&quot;/><div style=&quot;margin-left:4px;&quot;>+ loadScenario(scenarioId: String):</div><div style=&quot;margin-left:4px;&quot;>Scenario</div><div style=&quot;margin-left:4px;&quot;>+ loadFromDirectory(dataDir: Path): void</div><div style=&quot;margin-left:4px;&quot;>+ evaluateAll(): void</div><div style=&quot;margin-left:4px;&quot;>+ buildReports(): List&lt;String&gt;</div><div style=&quot;margin-left:4px;&quot;>+ {static} main(args: String[]): void</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=2;fontFamily=Arial;fontSize=18;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="850" y="1380" width="400" height="395" as="geometry"/>
+        </mxCell>
+        <mxCell id="inh1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;" edge="1" parent="1" source="Person" target="Trainee">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inh2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;" edge="1" parent="1" source="Person" target="Instructor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="169.8"/>
+              <mxPoint x="475" y="665.25"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_trainee_session" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="Trainee" target="Session">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="495" y="437.5"/>
+              <mxPoint x="495" y="158.75"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_instr_session" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="Instructor" target="Session">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="486" y="672.5"/>
+              <mxPoint x="486" y="344.4"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_scenario_session" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="Scenario" target="Session">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="965" y="204.0"/>
+              <mxPoint x="965" y="123.2"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comp_scenario_step" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;" edge="1" parent="1" source="Scenario" target="ScenarioStep">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comp_scenario_criterion" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;" edge="1" parent="1" source="Scenario" target="ScenarioCriterion">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="962" y="380"/>
+              <mxPoint x="962" y="887.4"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_scr_criterion" value="0..* : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="ScenarioCriterion" target="Criterion">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comp_session_check" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;" edge="1" parent="1" source="Session" target="EquipmentCheck">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_check_equipment" value="0..* : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="EquipmentCheck" target="Equipment">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comp_session_attempt" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;" edge="1" parent="1" source="Session" target="Attempt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1455" y="407.6"/>
+              <mxPoint x="1455" y="536.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comp_attempt_action" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;" edge="1" parent="1" source="Attempt" target="ActionEvent">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comp_attempt_acr" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;" edge="1" parent="1" source="Attempt" target="AttemptCriterionResult">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comp_attempt_rec" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;" edge="1" parent="1" source="Attempt" target="Recommendation">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1938" y="583.6"/>
+              <mxPoint x="1938" y="1147.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="real_threshold" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;" edge="1" parent="1" source="ThresholdRule" target="EvaluationRule">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="real_ratio" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;" edge="1" parent="1" source="RatioRule" target="EvaluationRule">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2492" y="920.0"/>
+              <mxPoint x="2492" y="472.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep_attempt_rule" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="Attempt" target="EvaluationRule">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1958" y="428.9"/>
+              <mxPoint x="1958" y="516.88"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="agg_center_attempt" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#1F2937;fontFamily=Arial;fontSize=13;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;" edge="1" parent="1" source="TrainingCenter" target="Attempt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1450" y="607.4"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root></mxGraphModel></diagram></mxfile>

@@ -1,0 +1,5 @@
+scenario_id,criterion_code,weight,threshold_value,sort_order
+SC-001,SEQ,0.30,0.0,1
+SC-001,TIME,0.25,120.0,2
+SC-001,SAFETY,0.25,0.0,3
+SC-001,ACCURACY,0.20,0.25,4

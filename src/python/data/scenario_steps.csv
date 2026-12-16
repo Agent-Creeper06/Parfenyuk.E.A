@@ -1,0 +1,10 @@
+scenario_id,step_no,action_code,title
+SC-001,1,MOVE_TO_START,Занять исходную позицию
+SC-001,2,BOOM_LOWER,Опустить стрелу
+SC-001,3,STICK_EXTEND,Выдвинуть рукоять
+SC-001,4,BUCKET_CLOSE,Закрыть ковш (набрать грунт)
+SC-001,5,BOOM_RAISE,Поднять стрелу
+SC-001,6,PLATFORM_ROTATE_RIGHT,Повернуть платформу вправо
+SC-001,7,BUCKET_OPEN,Открыть ковш (выгрузить грунт)
+SC-001,8,PLATFORM_ROTATE_LEFT,Повернуть платформу влево
+SC-001,9,MOVE_BACKWARD,Отойти назад

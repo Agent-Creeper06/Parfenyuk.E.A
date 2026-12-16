@@ -1,0 +1,5 @@
+check_id,session_id,equipment_id,checked_at,result,comment
+CH-001,S-2026-101,EQ-01,2026-11-01T09:45:00,passed,
+CH-002,S-2026-101,EQ-02,2026-11-01T09:46:00,passed,
+CH-003,S-2026-101,EQ-03,2026-11-01T09:47:00,passed,
+CH-004,S-2026-101,EQ-04,2026-11-01T09:48:00,passed,

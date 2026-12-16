@@ -1,0 +1,5 @@
+﻿criterion_code,name,rule_type,unit,penalty_per_unit
+SEQ,Правильность последовательности действий,sequence,нарушений,20
+TIME,Время выполнения упражнения,time_limit,с,0
+SAFETY,Соблюдение ограничений безопасности,safety_events,инцидентов,50
+ACCURACY,Точность достижения целевой позиции ковша,accuracy,м,0
