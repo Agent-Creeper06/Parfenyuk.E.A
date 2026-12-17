@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="ER physical generator" version="24.0.0" type="device">
+  <diagram id="er_physical" name="er_physical">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2180" pageHeight="1220" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="instructor" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>INSTRUCTOR</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> id_instructor <i>VARCHAR(20)</i> PK</div><div style=&quot;margin:1px 4px;&quot;>full_name <i>VARCHAR(200)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>qualification <i>VARCHAR(200)</i> NOT NULL</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="40" width="470" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="trainee" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>TRAINEE</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> id_trainee <i>VARCHAR(20)</i> PK</div><div style=&quot;margin:1px 4px;&quot;>full_name <i>VARCHAR(200)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>group_code <i>VARCHAR(30)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>training_level <i>VARCHAR(50)</i> NOT NULL</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="205" width="470" height="154" as="geometry"/>
+        </mxCell>
+        <mxCell id="scenario" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>SCENARIO</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> id_scenario <i>VARCHAR(20)</i> PK</div><div style=&quot;margin:1px 4px;&quot;>title <i>VARCHAR(200)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>machine_type <i>VARCHAR(100)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>difficulty_level <i>VARCHAR(50)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>passing_score <i>DOUBLE PRECISION</i> NOT NULL  CHECK 0..100</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="390" width="470" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="scenario_step" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>SCENARIO_STEP</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> <span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> scenario_id <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> step_no <i>INTEGER</i> CHECK &gt;0</div><div style=&quot;margin:1px 4px;&quot;>action_code <i>VARCHAR(64)</i> NOT NULL  CHECK &lt;&gt;''</div><div style=&quot;margin:1px 4px;&quot;>title <i>VARCHAR(200)</i> NOT NULL</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="600" width="470" height="154" as="geometry"/>
+        </mxCell>
+        <mxCell id="criterion" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>CRITERION</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> criterion_code <i>VARCHAR(20)</i> PK</div><div style=&quot;margin:1px 4px;&quot;>name <i>VARCHAR(200)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>rule_type <i>VARCHAR(30)</i> NOT NULL  CHECK IN 4</div><div style=&quot;margin:1px 4px;&quot;>unit <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>penalty_per_unit <i>DOUBLE PRECISION</i> NOT NULL  CHECK &gt;=0</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="780" width="470" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="equipment" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>EQUIPMENT</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> id_equipment <i>VARCHAR(20)</i> PK</div><div style=&quot;margin:1px 4px;&quot;>name <i>VARCHAR(200)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>equipment_type <i>VARCHAR(100)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>serial_number <i>VARCHAR(50)</i> NOT NULL  UQ</div><div style=&quot;margin:1px 4px;&quot;>status <i>VARCHAR(30)</i> NOT NULL</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="990" width="470" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="scenario_criterion" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>SCENARIO_CRITERION</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> <span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> scenario_id <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> <span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> criterion_code <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>weight <i>DOUBLE PRECISION</i> NOT NULL  CHECK 0..1</div><div style=&quot;margin:1px 4px;&quot;>threshold_value <i>DOUBLE PRECISION</i> NOT NULL  CHECK &gt;=0</div><div style=&quot;margin:1px 4px;&quot;>sort_order <i>INTEGER</i> NOT NULL  CHECK &gt;0</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="590" y="40" width="470" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="session" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>SESSION</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> id_session <i>VARCHAR(20)</i> PK</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> id_instructor <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> id_trainee <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> id_scenario <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>scheduled_at <i>TIMESTAMP</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>status <i>VARCHAR(20)</i> NOT NULL  CHECK IN 3</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="590" y="245" width="470" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="equipment_check" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>EQUIPMENT_CHECK</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> id_check <i>VARCHAR(20)</i> PK</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> id_session <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> id_equipment <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>checked_at <i>TIMESTAMP</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>result <i>VARCHAR(20)</i> NOT NULL  CHECK 2</div><div style=&quot;margin:1px 4px;&quot;>comment <i>VARCHAR(255)</i> NULL</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="590" y="485" width="470" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="attempt" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>ATTEMPT</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> id_attempt <i>VARCHAR(20)</i> PK</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> id_session <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>attempt_number <i>INTEGER</i> NOT NULL  CHECK &gt;0</div><div style=&quot;margin:1px 4px;&quot;>started_at <i>TIMESTAMP</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>finished_at <i>TIMESTAMP</i> NULL</div><div style=&quot;margin:1px 4px;&quot;>status <i>VARCHAR(20)</i> NOT NULL  CHECK IN 2</div><div style=&quot;margin:1px 4px;&quot;>interruption_reason <i>VARCHAR(255)</i> NULL</div><div style=&quot;margin:1px 4px;&quot;>total_score <i>DOUBLE PRECISION</i> NULL  CHECK 0..100</div><div style=&quot;margin:1px 4px;&quot;>passed <i>BOOLEAN</i> NULL</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="40" width="470" height="284" as="geometry"/>
+        </mxCell>
+        <mxCell id="action_event" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>ACTION_EVENT</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> id_action <i>VARCHAR(20)</i> PK</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> id_attempt <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>event_no <i>INTEGER</i> NOT NULL  CHECK &gt;0</div><div style=&quot;margin:1px 4px;&quot;>event_time_sec <i>DOUBLE PRECISION</i> NOT NULL  CHECK &gt;=0</div><div style=&quot;margin:1px 4px;&quot;>action_code <i>VARCHAR(64)</i> NOT NULL  CHECK &lt;&gt;''</div><div style=&quot;margin:1px 4px;&quot;>collision <i>BOOLEAN</i> NOT NULL  DEFAULT FALSE</div><div style=&quot;margin:1px 4px;&quot;>zone_violation <i>BOOLEAN</i> NOT NULL  DEFAULT FALSE</div><div style=&quot;margin:1px 4px;&quot;>target_error_m <i>DOUBLE PRECISION</i> NULL  CHECK &gt;=0</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="350" width="470" height="258" as="geometry"/>
+        </mxCell>
+        <mxCell id="attempt_criterion_result" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>ATTEMPT_CRITERION_RESULT</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> <span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> id_attempt <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> <span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> criterion_code <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>raw_value <i>DOUBLE PRECISION</i> NOT NULL  CHECK &gt;=0</div><div style=&quot;margin:1px 4px;&quot;>score <i>DOUBLE PRECISION</i> NOT NULL  CHECK 0..100</div><div style=&quot;margin:1px 4px;&quot;>passed <i>BOOLEAN</i> NOT NULL</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="630" width="470" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="recommendation" value="<div style=&quot;font-family:Arial;font-size:14px;line-height:1.2;&quot;><div style=&quot;background:#1F4E79;color:#fff;font-weight:bold;padding:4px;margin:-4px -6px 3px -6px;text-align:center;&quot;>RECOMMENDATION</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#1D4ED8;font-weight:bold;&quot;>PK</span> id_recommendation <i>VARCHAR(30)</i> PK</div><div style=&quot;margin:1px 4px;&quot;><span style=&quot;color:#B45309;font-weight:bold;&quot;>FK</span> id_attempt <i>VARCHAR(20)</i> NOT NULL</div><div style=&quot;margin:1px 4px;&quot;>criterion_code <i>VARCHAR(20)</i> NULL</div><div style=&quot;margin:1px 4px;&quot;>priority <i>INTEGER</i> NOT NULL  CHECK &gt;=0</div><div style=&quot;margin:1px 4px;&quot;>text <i>VARCHAR(1000)</i> NOT NULL  CHECK &lt;&gt;''</div></div>" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=6;spacingTop=4;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="850" width="470" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="<div style=&quot;font-family:Arial;font-size:14px;text-align:left;line-height:1.35;&quot;><b>ОБОЗНАЧЕНИЯ</b><br/>PK — первичный ключ<br/>FK — внешний ключ; линия 1:N<br/>UQ — ограничение UNIQUE<br/>NOT NULL — обязательное поле<br/>CHECK — допустимые значения<br/>ON DELETE CASCADE — дочерние записи удаляются с родителем<br/>ON DELETE RESTRICT — запрет удаления родителя, на который есть ссылки<br/>В recommendation.criterion_code — необязательный код без FK (КТ2)<br/>СУБД: H2 2.3.232, embedded (файл)<br/>Схема: db/schema.sql</div>" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=8;fontFamily=Arial;fontSize=14;fillColor=#F8FAFC;strokeColor=#1F2937;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1710" y="40" width="430" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="fk_scenario_step" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="scenario" target="scenario_step">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_scenario_criterion_scenario" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="scenario" target="scenario_criterion">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="520"/>
+              <mxPoint x="545" y="120"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_scenario_criterion_criterion" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="criterion" target="scenario_criterion">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="880"/>
+              <mxPoint x="560" y="180"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_session_instructor" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="instructor" target="session">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="525" y="100"/>
+              <mxPoint x="525" y="300"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_session_trainee" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="trainee" target="session">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="515" y="270"/>
+              <mxPoint x="515" y="340"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_session_scenario" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="scenario" target="session">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="440"/>
+              <mxPoint x="575" y="385"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_equipment_check_equipment" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="equipment" target="equipment_check">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="1060"/>
+              <mxPoint x="575" y="600"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_session_attempt" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="session" target="attempt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1105" y="300"/>
+              <mxPoint x="1105" y="160"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_equipment_check_session" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="session" target="equipment_check">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_action_event_attempt" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="attempt" target="action_event">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_acr_attempt" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="attempt" target="attempt_criterion_result">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1665" y="190"/>
+              <mxPoint x="1665" y="720"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_acr_criterion" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="criterion" target="attempt_criterion_result">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="910"/>
+              <mxPoint x="1100" y="780"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_recommendation_attempt" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=2;strokeColor=#334155;fontFamily=Arial;fontSize=12;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="attempt" target="recommendation">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1695" y="100"/>
+              <mxPoint x="1695" y="930"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

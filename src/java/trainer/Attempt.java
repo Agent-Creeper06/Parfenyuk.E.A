@@ -157,11 +157,76 @@ public class Attempt {
         if (scenario == null) {
             throw new IllegalArgumentException("Сценарий не задан");
         }
+        List<ActionEvent> orderedEvents = orderedActions();
+        SequenceAnalysis sequence = analyzeSequence(scenario, orderedEvents);
+        sequenceViolations = sequence.violations();
+        missedSteps = sequence.missedSteps();
+        durationSec = sequence.durationSec();
+
+        this.equipmentIssues = equipmentIssues == null
+                ? new ArrayList<>() : new ArrayList<>(equipmentIssues);
+        this.notAdmitted = !this.equipmentIssues.isEmpty();
+
+        criterionResults.clear();
+        recommendations.clear();
+        List<Recommendation> failedCriteria = new ArrayList<>();
+        double total = 0.0;
+        for (ScenarioCriterion scenarioCriterion : scenario.getCriteria()) {
+            EvaluationRule rule = resolveRule(scenarioCriterion.getCriterion().getRuleType());
+            AttemptCriterionResult result = rule.evaluate(
+                    scenarioCriterion, orderedEvents, missedSteps, sequence.violationEventNos(), durationSec
+            );
+            criterionResults.add(result);
+            total += scenarioCriterion.getWeight() * result.getScore();
+            if (!result.isPassed()) {
+                failedCriteria.add(rule.recommend(scenarioCriterion, result));
+            }
+        }
+        totalScore = round1(total);
+        passed = !notAdmitted && isCompleted() && totalScore >= scenario.getPassingScore();
+        buildRecommendations(failedCriteria);
+    }
+
+    /**
+     * Восстановить ранее сохранённую в БД оценку попытки для формирования отчёта
+     * без повторного расчёта баллов. Алгоритм 1 (проверка последовательности и
+     * длительность по отметкам времени) пересчитывается по загруженным событиям.
+     */
+    public void restoreEvaluation(Scenario scenario, double totalScore, boolean passed,
+                                  List<AttemptCriterionResult> criterionResults,
+                                  List<Recommendation> recommendations,
+                                  List<String> equipmentIssues) {
+        if (scenario == null) {
+            throw new IllegalArgumentException("Сценарий не задан");
+        }
+        if (criterionResults == null || recommendations == null) {
+            throw new IllegalArgumentException("Результаты оценки и рекомендации не заданы");
+        }
+        SequenceAnalysis sequence = analyzeSequence(scenario, orderedActions());
+        this.sequenceViolations = sequence.violations();
+        this.missedSteps = sequence.missedSteps();
+        this.durationSec = sequence.durationSec();
+        this.equipmentIssues = equipmentIssues == null
+                ? new ArrayList<>() : new ArrayList<>(equipmentIssues);
+        this.notAdmitted = !this.equipmentIssues.isEmpty();
+        this.totalScore = totalScore;
+        this.passed = passed && !notAdmitted && isCompleted();
+        this.criterionResults.clear();
+        this.criterionResults.addAll(criterionResults);
+        this.recommendations.clear();
+        this.recommendations.addAll(recommendations);
+        this.recommendations.sort(Comparator.comparingInt(Recommendation::getPriority));
+    }
+
+    private List<ActionEvent> orderedActions() {
         List<ActionEvent> orderedEvents = new ArrayList<>(actions);
         orderedEvents.sort(Comparator
                 .comparingDouble(ActionEvent::getEventTimeSec)
                 .thenComparingInt(ActionEvent::getEventNo));
+        return orderedEvents;
+    }
 
+    private SequenceAnalysis analyzeSequence(Scenario scenario, List<ActionEvent> orderedEvents) {
         List<String> requiredActions = scenario.getRequiredActions();
         int expectedIndex = 0;
         int violations = 0;
@@ -175,32 +240,12 @@ public class Attempt {
                 violationEventNos.add(event.getEventNo());
             }
         }
-        sequenceViolations = violations;
-        missedSteps = requiredActions.size() - expectedIndex;
-        durationSec = computeDurationSec(orderedEvents);
+        return new SequenceAnalysis(violations, requiredActions.size() - expectedIndex,
+                computeDurationSec(orderedEvents), violationEventNos);
+    }
 
-        this.equipmentIssues = equipmentIssues == null
-                ? new ArrayList<>() : new ArrayList<>(equipmentIssues);
-        this.notAdmitted = !this.equipmentIssues.isEmpty();
-
-        criterionResults.clear();
-        recommendations.clear();
-        List<Recommendation> failedCriteria = new ArrayList<>();
-        double total = 0.0;
-        for (ScenarioCriterion scenarioCriterion : scenario.getCriteria()) {
-            EvaluationRule rule = resolveRule(scenarioCriterion.getCriterion().getRuleType());
-            AttemptCriterionResult result = rule.evaluate(
-                    scenarioCriterion, orderedEvents, missedSteps, violationEventNos, durationSec
-            );
-            criterionResults.add(result);
-            total += scenarioCriterion.getWeight() * result.getScore();
-            if (!result.isPassed()) {
-                failedCriteria.add(rule.recommend(scenarioCriterion, result));
-            }
-        }
-        totalScore = round1(total);
-        passed = !notAdmitted && isCompleted() && totalScore >= scenario.getPassingScore();
-        buildRecommendations(failedCriteria);
+    private record SequenceAnalysis(int violations, int missedSteps, double durationSec,
+                                    Set<Integer> violationEventNos) {
     }
 
     /** Признак завершённой попытки: только completed может быть зачтена. */
