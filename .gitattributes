@@ -1,0 +1,9 @@
+# Автоопределение текстовых файлов и сохранение бинарных файлов без изменений
+* text=auto
+*.docx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.blend binary
+*.fbx binary
+*.unitypackage binary
