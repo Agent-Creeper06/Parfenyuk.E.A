@@ -26,6 +26,11 @@ out/
 .idea/
 *.iml
 
+# H2 database files (создаются при запуске КТ4)
+*.mv.db
+*.trace.db
+*.lock.db
+
 # Unity
 [Ll]ibrary/
 [Tt]emp/
