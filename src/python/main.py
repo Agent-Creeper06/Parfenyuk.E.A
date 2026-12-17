@@ -16,16 +16,17 @@
 import argparse
 import csv
 import sys
+from datetime import datetime
 from pathlib import Path
 
 # Константы (не изменяемые глобальные структуры)
 WEIGHT_SUM_TOLERANCE = 1e-6
 PASSED_SCORE_LIMIT = 100.0
 RECOMMENDATION_PRIORITY = {
-    "SEQ": 1,
-    "SAFETY": 1,
-    "TIME": 2,
-    "ACCURACY": 3,
+    "sequence": 1,
+    "safety_events": 1,
+    "time_limit": 2,
+    "accuracy": 3,
 }
 
 
@@ -219,8 +220,10 @@ def register_actions(raw_events):
     Проверяет корректность событий, присваивает порядковые номера и
     приводит значения к нужным типам. Возвращает новый список событий.
     """
-    if not isinstance(raw_events, list) or not raw_events:
-        raise ValueError("Список действий пуст")
+    if not isinstance(raw_events, list):
+        raise ValueError("Список действий должен быть списком")
+    if not raw_events:
+        return []
 
     registered = []
     for index, event in enumerate(raw_events, start=1):
@@ -304,33 +307,34 @@ def analyze_sequence(events, scenario):
     }
 
 
-def score_criteria(events, criteria, missed_steps):
+def score_criteria(events, criteria, missed_steps, duration_sec):
     """Алгоритм 2. Расчёт оценок по критериям с вложенным циклом. O(n * m).
 
     n — количество событий попытки, m — количество критериев сценария.
     Внешний цикл проходит по m критериям, внутренний — по n событиям;
     выбор правила и расчёт выполняются через ветвления if/elif.
+    Длительность упражнения берётся из отметок started_at/finished_at (duration_sec),
+    а события используются как проверка наличия действий. Пустая попытка не получает
+    баллов по критериям time_limit и accuracy.
     """
     results = []
+    has_events = bool(events)
     for criterion in criteria:
         rule_type = criterion["rule_type"]
         violations = 0
         incidents = 0
         error_sum = 0.0
         error_count = 0
-        min_time = None
-        max_time = None
+        event_count = 0
 
         for event in events:
+            event_count += 1
             if rule_type == "sequence":
                 if event["sequence_violation"]:
                     violations += 1
             elif rule_type == "time_limit":
-                moment = event["event_time_sec"]
-                if min_time is None or moment < min_time:
-                    min_time = moment
-                if max_time is None or moment > max_time:
-                    max_time = moment
+                # длительность уже известна из отметок времени попытки
+                pass
             elif rule_type == "safety_events":
                 if event["collision"] or event["zone_violation"]:
                     incidents += 1
@@ -339,6 +343,7 @@ def score_criteria(events, criteria, missed_steps):
                     error_sum += event["target_error_m"]
                     error_count += 1
 
+        has_events = event_count > 0
         threshold = float(criterion["threshold_value"])
         if rule_type == "sequence":
             raw_value = float(violations + missed_steps)
@@ -351,15 +356,17 @@ def score_criteria(events, criteria, missed_steps):
                     PASSED_SCORE_LIMIT - float(criterion["penalty_per_unit"]) * raw_value,
                 )
         elif rule_type == "time_limit":
-            if min_time is None or max_time is None:
+            if has_events:
+                raw_value = float(duration_sec)
+                passed = raw_value <= threshold
+                if raw_value <= threshold or raw_value == 0:
+                    score = PASSED_SCORE_LIMIT
+                else:
+                    score = max(0.0, PASSED_SCORE_LIMIT * threshold / raw_value)
+            else:
                 raw_value = 0.0
-            else:
-                raw_value = max_time - min_time
-            passed = raw_value <= threshold
-            if raw_value <= threshold or raw_value == 0:
-                score = PASSED_SCORE_LIMIT
-            else:
-                score = max(0.0, PASSED_SCORE_LIMIT * threshold / raw_value)
+                passed = False
+                score = 0.0
         elif rule_type == "safety_events":
             raw_value = float(incidents)
             passed = raw_value <= threshold
@@ -371,15 +378,17 @@ def score_criteria(events, criteria, missed_steps):
                     PASSED_SCORE_LIMIT - float(criterion["penalty_per_unit"]) * raw_value,
                 )
         else:  # accuracy
-            if error_count > 0:
+            if has_events and error_count > 0:
                 raw_value = error_sum / error_count
+                passed = raw_value <= threshold
+                if raw_value <= threshold or raw_value == 0:
+                    score = PASSED_SCORE_LIMIT
+                else:
+                    score = max(0.0, PASSED_SCORE_LIMIT * threshold / raw_value)
             else:
                 raw_value = 0.0
-            passed = raw_value <= threshold
-            if raw_value <= threshold or raw_value == 0:
-                score = PASSED_SCORE_LIMIT
-            else:
-                score = max(0.0, PASSED_SCORE_LIMIT * threshold / raw_value)
+                passed = False
+                score = 0.0
 
         results.append({
             "criterion_code": criterion["criterion_code"],
@@ -395,39 +404,82 @@ def score_criteria(events, criteria, missed_steps):
     return results
 
 
-def build_recommendations(criteria_results):
-    """Сформировать рекомендации по критериям, не прошедшим порог."""
+def build_recommendations(criteria_results, status="completed", interruption_reason="",
+                          equipment_issues=None):
+    """Сформировать рекомендации по критериям, не прошедшим порог.
+
+    Текст рекомендации выбирается по типу правила критерия (rule_type), а не по
+    его коду, поэтому новый критерий с известным правилом получает корректный текст.
+    """
     recommendations = []
     for result in criteria_results:
         if result["passed"]:
             continue
-        code = result["criterion_code"]
+        rule_type = result["rule_type"]
         raw = result["raw_value"]
         threshold = result["threshold_value"]
-        if code == "SEQ":
+        if rule_type == "sequence":
             text = (
                 "Повторите последовательность этапов упражнения: исправьте нарушения "
                 "порядка действий и пропущенные шаги (всего ошибок: {:.0f}).".format(raw)
             )
-        elif code == "TIME":
-            text = (
-                "Сократите время выполнения упражнения: {:.1f} с при допустимых {:.1f} с."
-                .format(raw, threshold)
-            )
-        elif code == "SAFETY":
+            priority = 1
+        elif rule_type == "safety_events":
             text = (
                 "Устраните нарушения ограничений безопасности: зафиксировано инцидентов — {:.0f}."
                 .format(raw)
             )
+            priority = 1
+        elif rule_type == "time_limit":
+            if result["score"] <= 0.0 and raw == 0.0:
+                text = "Действия в попытке не зарегистрированы: время выполнения упражнения не определено."
+            else:
+                text = (
+                    "Сократите время выполнения упражнения: {:.1f} с при допустимых {:.1f} с."
+                    .format(raw, threshold)
+                )
+            priority = 2
+        elif rule_type == "accuracy":
+            if result["score"] <= 0.0 and raw == 0.0:
+                text = "Действия в попытке не зарегистрированы: точность позиционирования не определена."
+            else:
+                text = (
+                    "Отработайте точность позиционирования ковша: средняя ошибка {:.2f} м "
+                    "при допустимых {:.2f} м.".format(raw, threshold)
+                )
+            priority = 3
         else:
             text = (
-                "Отработайте точность позиционирования ковша: средняя ошибка {:.2f} м "
-                "при допустимых {:.2f} м.".format(raw, threshold)
+                "Отработайте критерий «{}»: значение {:.2f} при допустимом {:.2f}."
+                .format(result["name"], raw, threshold)
             )
+            priority = RECOMMENDATION_PRIORITY.get(rule_type, 4)
         recommendations.append({
-            "criterion_code": code,
-            "priority": RECOMMENDATION_PRIORITY.get(code, 4),
+            "criterion_code": result["criterion_code"],
+            "priority": priority,
             "text": text,
+        })
+    if equipment_issues:
+        recommendations.append({
+            "criterion_code": None,
+            "priority": 0,
+            "text": (
+                "Попытка не допущена: проверка оборудования не пройдена ("
+                + "; ".join(equipment_issues)
+                + "). Устраните неисправности и повторите упражнение."
+            ),
+        })
+    if str(status).strip().lower() != "completed":
+        reason = ""
+        if interruption_reason and str(interruption_reason).strip():
+            reason = ": " + str(interruption_reason).strip()
+        recommendations.append({
+            "criterion_code": None,
+            "priority": 0,
+            "text": (
+                "Попытка не завершена (статус: " + str(status) + ")" + reason
+                + ". Зачёт не выставлен; выполните упражнение повторно."
+            ),
         })
     if not recommendations:
         recommendations.append({
@@ -439,29 +491,66 @@ def build_recommendations(criteria_results):
     return recommendations
 
 
-def evaluate_attempt(registered_events, scenario, criteria):
+def attempt_duration_sec(attempt, ordered_events):
+    """Длительность попытки по started_at/finished_at; запасной вариант — по событиям."""
+    started = str(attempt.get("started_at", "") or "").strip()
+    finished = str(attempt.get("finished_at", "") or "").strip()
+    if started and finished:
+        try:
+            start_dt = datetime.fromisoformat(started)
+            finish_dt = datetime.fromisoformat(finished)
+        except ValueError:
+            start_dt = None
+            finish_dt = None
+        if start_dt is not None and finish_dt is not None:
+            seconds = (finish_dt - start_dt).total_seconds()
+            if seconds < 0:
+                raise ValueError(
+                    "Время окончания попытки " + str(attempt.get("attempt_id", "")) + " раньше времени начала"
+                )
+            return float(seconds)
+    if len(ordered_events) >= 2:
+        return float(ordered_events[-1]["event_time_sec"] - ordered_events[0]["event_time_sec"])
+    return 0.0
+
+
+def evaluate_attempt(registered_events, scenario, criteria, attempt=None, equipment_issues=None):
     """Операция 4. Оценить выполнение упражнения.
 
     Вызывает алгоритм 1 (analyze_sequence), затем алгоритм 2 (score_criteria),
-    рассчитывает итоговый балл, признак зачёта и рекомендации.
+    рассчитывает итоговый балл, признак зачёта и рекомендации. Попытка со статусом,
+    отличным от completed, и попытка с проблемами оборудования не засчитываются.
     """
     sequence_result = analyze_sequence(registered_events, scenario)
+    if attempt is not None:
+        duration_sec = attempt_duration_sec(attempt, sequence_result["ordered_events"])
+    else:
+        duration_sec = sequence_result["duration_sec"]
+    sequence_result["duration_sec"] = duration_sec
     criteria_results = score_criteria(
         sequence_result["ordered_events"],
         criteria,
         sequence_result["missed_steps"],
+        duration_sec,
     )
     total_score = 0.0
     for criterion, result in zip(criteria, criteria_results):
         total_score += float(criterion["weight"]) * result["score"]
     total_score = round(total_score, 1)
-    passed = total_score >= float(scenario["passing_score"])
-    recommendations = build_recommendations(criteria_results)
+    status = attempt.get("status", "") if attempt is not None else "completed"
+    interruption_reason = attempt.get("interruption_reason", "") if attempt is not None else ""
+    not_admitted = bool(equipment_issues)
+    completed = str(status).strip().lower() == "completed"
+    passed = (not not_admitted) and completed and total_score >= float(scenario["passing_score"])
+    recommendations = build_recommendations(
+        criteria_results, status, interruption_reason, equipment_issues
+    )
     return {
         "sequence": sequence_result,
         "criteria_results": criteria_results,
         "total_score": total_score,
         "passed": passed,
+        "not_admitted": not_admitted,
         "recommendations": recommendations,
     }
 
@@ -478,7 +567,10 @@ def generate_report(attempt, session, scenario, evaluation, equipment_issues):
         lines.append("Проверка оборудования: выявлены проблемы: " + "; ".join(equipment_issues))
     else:
         lines.append("Проверка оборудования: готово")
-    lines.append("Статус попытки: " + attempt["status"])
+    lines.append("Статус попытки: " + ("не допущена" if evaluation.get("not_admitted") else attempt["status"]))
+    interruption_reason = str(attempt.get("interruption_reason", "") or "").strip()
+    if interruption_reason:
+        lines.append("Причина прерывания: " + interruption_reason)
     lines.append("Длительность: {:.1f} с".format(sequence["duration_sec"]))
     lines.append(
         "Нарушений последовательности: {}, пропущено шагов: {}".format(
@@ -497,11 +589,17 @@ def generate_report(attempt, session, scenario, evaluation, equipment_issues):
                 "да" if result["passed"] else "нет",
             )
         )
+    if evaluation.get("not_admitted"):
+        verdict = "не допущена"
+    elif evaluation["passed"]:
+        verdict = "зачтено"
+    else:
+        verdict = "не зачтено"
     lines.append(
         "Итоговый балл: {:.1f} из 100.0 (порог {:.1f}) — {}".format(
             evaluation["total_score"],
             float(scenario["passing_score"]),
-            "зачтено" if evaluation["passed"] else "не зачтено",
+            verdict,
         )
     )
     lines.append("Рекомендации:")
@@ -546,7 +644,9 @@ def main(argv=None):
             if event["attempt_id"] == attempt_id
         ]
         registered_events = register_actions(raw_events)
-        evaluation = evaluate_attempt(registered_events, scenario, scenario["criteria"])
+        evaluation = evaluate_attempt(
+            registered_events, scenario, scenario["criteria"], attempt, equipment_issues
+        )
         report = generate_report(attempt, session, scenario, evaluation, equipment_issues)
         reports.append(report)
     print("\n\n".join(reports))

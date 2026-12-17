@@ -1,6 +1,7 @@
 package trainer;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -14,7 +15,8 @@ public class ThresholdRule implements EvaluationRule {
             ScenarioCriterion scenarioCriterion,
             List<ActionEvent> orderedEvents,
             int missedSteps,
-            Set<Integer> violationEventNos
+            Set<Integer> violationEventNos,
+            double durationSec
     ) {
         Criterion criterion = scenarioCriterion.getCriterion();
         String ruleType = criterion.getRuleType();
@@ -49,6 +51,23 @@ public class ThresholdRule implements EvaluationRule {
                 scenarioCriterion.getWeight(), threshold,
                 round2(rawValue), round1(score), passed
         );
+    }
+
+    @Override
+    public Recommendation recommend(ScenarioCriterion scenarioCriterion, AttemptCriterionResult result) {
+        String ruleType = scenarioCriterion.getCriterion().getRuleType();
+        double raw = result.getRawValue();
+        if ("sequence".equals(ruleType)) {
+            return new Recommendation(result.getCriterionCode(), 1, String.format(Locale.ROOT,
+                    "Повторите последовательность этапов упражнения: исправьте нарушения "
+                            + "порядка действий и пропущенные шаги (всего ошибок: %.0f).", raw));
+        }
+        if ("safety_events".equals(ruleType)) {
+            return new Recommendation(result.getCriterionCode(), 1, String.format(Locale.ROOT,
+                    "Устраните нарушения ограничений безопасности: зафиксировано инцидентов — %.0f.",
+                    raw));
+        }
+        throw new IllegalArgumentException("ThresholdRule не поддерживает правило: " + ruleType);
     }
 
     private static double round2(double value) {

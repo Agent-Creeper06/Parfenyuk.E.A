@@ -1,6 +1,7 @@
 package trainer;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /** Учебное занятие (сущность SESSION). */
@@ -47,19 +48,27 @@ public class Session {
         return status;
     }
 
+    /** Неизменяемое представление списка проверок оборудования. */
     public List<EquipmentCheck> getEquipmentChecks() {
-        return equipmentChecks;
+        return Collections.unmodifiableList(equipmentChecks);
     }
 
+    /** Неизменяемое представление списка попыток занятия. */
     public List<Attempt> getAttempts() {
-        return attempts;
+        return Collections.unmodifiableList(attempts);
     }
 
     public void addEquipmentCheck(EquipmentCheck check) {
+        if (check == null) {
+            throw new IllegalArgumentException("Проверка оборудования не задана");
+        }
         equipmentChecks.add(check);
     }
 
     public void addAttempt(Attempt attempt) {
+        if (attempt == null) {
+            throw new IllegalArgumentException("Попытка не задана");
+        }
         attempts.add(attempt);
     }
 

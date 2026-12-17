@@ -1,6 +1,8 @@
 package trainer;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 /** Сценарий упражнения (сущность SCENARIO). */
@@ -41,20 +43,34 @@ public class Scenario {
         return passingScore;
     }
 
+    /** Неизменяемое представление списка шагов сценария. */
     public List<ScenarioStep> getSteps() {
-        return steps;
+        return Collections.unmodifiableList(steps);
     }
 
+    /** Неизменяемое представление списка критериев сценария. */
     public List<ScenarioCriterion> getCriteria() {
-        return criteria;
+        return Collections.unmodifiableList(criteria);
     }
 
     public void addStep(ScenarioStep step) {
+        if (step == null) {
+            throw new IllegalArgumentException("Шаг сценария не задан");
+        }
         steps.add(step);
     }
 
     public void addCriterion(ScenarioCriterion criterion) {
+        if (criterion == null) {
+            throw new IllegalArgumentException("Критерий сценария не задан");
+        }
         criteria.add(criterion);
+    }
+
+    /** Упорядочить шаги по номеру, а критерии — по порядку отображения. */
+    public void sortByOrder() {
+        steps.sort(Comparator.comparingInt(ScenarioStep::getStepNo));
+        criteria.sort(Comparator.comparingInt(ScenarioCriterion::getSortOrder));
     }
 
     /** Упорядоченный список обязательных действий сценария. */

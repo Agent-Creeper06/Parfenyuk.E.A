@@ -13,6 +13,10 @@ public interface EvaluationRule {
             ScenarioCriterion scenarioCriterion,
             List<ActionEvent> orderedEvents,
             int missedSteps,
-            Set<Integer> violationEventNos
+            Set<Integer> violationEventNos,
+            double durationSec
     );
+
+    /** Сформировать рекомендацию по критерию, порог которого не пройден. */
+    Recommendation recommend(ScenarioCriterion scenarioCriterion, AttemptCriterionResult result);
 }
